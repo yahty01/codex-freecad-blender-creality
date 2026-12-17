@@ -1,0 +1,58 @@
+{
+  "parameters": {
+    "D": 5.4,
+    "depth": 5,
+    "skin": 0.4,
+    "length": 24,
+    "width": 16
+  },
+  "steps": [
+    {
+      "id": "stock",
+      "op": "box",
+      "size": [
+        "length",
+        "width",
+        "depth+2*skin"
+      ]
+    },
+    {
+      "id": "left",
+      "op": "cylinder",
+      "size": [
+        "D/2",
+        "depth"
+      ],
+      "xyz": [
+        6,
+        8,
+        "skin"
+      ]
+    },
+    {
+      "id": "right",
+      "op": "cylinder",
+      "size": [
+        "D/2",
+        "depth"
+      ],
+      "xyz": [
+        18,
+        8,
+        "skin"
+      ]
+    },
+    {
+      "id": "half",
+      "op": "cut",
+      "base": "stock",
+      "tool": "left"
+    },
+    {
+      "id": "pair",
+      "op": "cut",
+      "base": "half",
+      "tool": "right"
+    }
+  ]
+}

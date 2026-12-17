@@ -1,0 +1,56 @@
+{
+  "parameters": {
+    "L": 60,
+    "W": 30,
+    "H": 4
+  },
+  "steps": [
+    {
+      "id": "base",
+      "op": "box",
+      "size": [
+        "L",
+        "W",
+        "H"
+      ]
+    },
+    {
+      "id": "holeL",
+      "op": "cylinder",
+      "size": [
+        1.65,
+        "H+2"
+      ],
+      "xyz": [
+        5,
+        15,
+        -1
+      ]
+    },
+    {
+      "id": "holeR",
+      "op": "cylinder",
+      "size": [
+        1.65,
+        "H+2"
+      ],
+      "xyz": [
+        "L-5",
+        15,
+        -1
+      ]
+    },
+    {
+      "id": "left",
+      "op": "cut",
+      "base": "base",
+      "tool": "holeL"
+    },
+    {
+      "id": "plate",
+      "op": "cut",
+      "base": "left",
+      "tool": "holeR"
+    }
+  ]
+}

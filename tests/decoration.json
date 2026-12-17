@@ -1,0 +1,13 @@
+{
+  "ops": [
+    {
+      "op": "relief",
+      "text": "МЕХ",
+      "size_mm": 16,
+      "depth_mm": 1.2,
+      "round_mm": 0.14
+    }
+  ],
+  "protect_below_z": 3.7,
+  "render": true
+}

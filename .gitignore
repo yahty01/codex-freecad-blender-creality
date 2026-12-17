@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.thumbnails/
+*.log
+*.tmp
+*.bak
+*.blend1
+config.toml
+.env
+backups/
+Projects/
+Results/
+Lab/
+sessions/
+*.zip

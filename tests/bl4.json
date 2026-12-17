@@ -1,0 +1,30 @@
+{
+  "ops": [
+    {"op":"box","id":"badge","mm":[94,36,6],"xyz":[0,0,1],"color":[0.012,0.12,0.13]},
+    {"op":"bevel","width":1.75,"segments":12},
+    {"op":"box","id":"trim","mm":[100,40,4],"xyz":[0,0,-2],"color":[0.012,0.12,0.13]},
+    {"op":"boolean","target":"badge","tool":"trim","mode":"DIFFERENCE"},
+    {"op":"relief","text":"ZAZA","font":"arialbd.ttf","size_mm":32,"depth_mm":3.2,"round_mm":0.23,"spacing":1.07,"color":[0.92,0.53,0.11]},
+    {"op":"box","id":"rib","mm":[5.3,1.2,1.35],"xyz":[-39.95,-3.1,4],"color":[0.92,0.53,0.11]},
+    {"op":"bevel","width":0.55,"segments":6},
+    {"op":"boolean","target":"badge","tool":"rib"},
+    {"op":"box","id":"rib","mm":[6.7,1.2,1.35],"xyz":[-39.25,0,4],"color":[0.92,0.53,0.11]},
+    {"op":"bevel","width":0.55,"segments":6},
+    {"op":"boolean","target":"badge","tool":"rib"},
+    {"op":"box","id":"rib","mm":[5.3,1.2,1.35],"xyz":[-39.95,3.1,4],"color":[0.92,0.53,0.11]},
+    {"op":"bevel","width":0.55,"segments":6},
+    {"op":"boolean","target":"badge","tool":"rib"},
+    {"op":"box","id":"rib","mm":[5.3,1.2,1.35],"xyz":[39.95,-3.1,4],"color":[0.92,0.53,0.11]},
+    {"op":"bevel","width":0.55,"segments":6},
+    {"op":"boolean","target":"badge","tool":"rib"},
+    {"op":"box","id":"rib","mm":[6.7,1.2,1.35],"xyz":[39.25,0,4],"color":[0.92,0.53,0.11]},
+    {"op":"bevel","width":0.55,"segments":6},
+    {"op":"boolean","target":"badge","tool":"rib"},
+    {"op":"box","id":"rib","mm":[5.3,1.2,1.35],"xyz":[39.95,3.1,4],"color":[0.92,0.53,0.11]},
+    {"op":"bevel","width":0.55,"segments":6},
+    {"op":"boolean","target":"badge","tool":"rib"}
+  ],
+  "render": true,
+  "resolution": 1024,
+  "samples": 12
+}

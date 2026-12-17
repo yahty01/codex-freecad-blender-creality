@@ -1,0 +1,4 @@
+{
+  "insert": {"diameter":5, "height":4.8, "count":3},
+  "expected": {"diameter":5.4, "depth":5, "bottom":0.4, "top":0.4, "count":2}
+}

@@ -1,0 +1,8 @@
+# Tested bundled runtimes. No external pip installs are required on the verified Windows setup.
+# FreeCAD 26.3.0 (Python 3.13.18): FreeCAD, Part, Mesh, MeshPart, Sketcher, Draft, PySide, pivy
+# Blender 5.3.1: bpy, bmesh, mathutils, Cycles (use Blender's own runtime)
+# Creality Print 7.3.3.6461 and Codex CLI 0.178.0 are desktop/CLI dependencies.
+# Versions below describe FreeCAD's included packages. Do not overwrite its environment with pip.
+numpy==2.5.3
+Pillow==12.3.0
+vtk==9.7.0

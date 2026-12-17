@@ -1,0 +1,156 @@
+{
+  "parameters": {
+    "angle": 28,
+    "half": 2,
+    "gap": 0.25,
+    "pin": 2,
+    "stopHeight": "(16*cos(angle)-half)/sin(angle)"
+  },
+  "steps": [
+    {
+      "id": "bed",
+      "op": "box",
+      "size": [40, 32, 3],
+      "xyz": [-20, -22, -9]
+    },
+    {
+      "id": "leftPost",
+      "op": "box",
+      "size": [9, 8, 7],
+      "xyz": [-19, -4, -7]
+    },
+    {
+      "id": "rightPost",
+      "op": "box",
+      "size": [9, 8, 7],
+      "xyz": [10, -4, -7]
+    },
+    {
+      "id": "leftHub",
+      "op": "cylinder",
+      "size": [5, 9],
+      "xyz": [-19, 0, 0],
+      "ypr": [0, 90, 0]
+    },
+    {
+      "id": "rightHub",
+      "op": "cylinder",
+      "size": [5, 9],
+      "xyz": [10, 0, 0],
+      "ypr": [0, 90, 0]
+    },
+    {
+      "id": "bore",
+      "op": "cylinder",
+      "size": ["pin+gap", 40],
+      "xyz": [-20, 0, 0],
+      "ypr": [0, 90, 0]
+    },
+    {
+      "id": "limitOpen",
+      "op": "box",
+      "size": [16, 6, "stopHeight+7"],
+      "xyz": [-8, -22, -7]
+    },
+    {
+      "id": "rib",
+      "op": "box",
+      "size": [16, 3, 18],
+      "xyz": [-8, 7, -7]
+    },
+    {
+      "id": "limitClosed",
+      "op": "box",
+      "size": [16, "8-half", 4],
+      "xyz": [-8, "half", 7]
+    },
+    {
+      "id": "addleftPost",
+      "op": "union",
+      "base": "bed",
+      "tool": "leftPost"
+    },
+    {
+      "id": "addrightPost",
+      "op": "union",
+      "base": "addleftPost",
+      "tool": "rightPost"
+    },
+    {
+      "id": "addleftHub",
+      "op": "union",
+      "base": "addrightPost",
+      "tool": "leftHub"
+    },
+    {
+      "id": "addrightHub",
+      "op": "union",
+      "base": "addleftHub",
+      "tool": "rightHub"
+    },
+    {
+      "id": "addlimitOpen",
+      "op": "union",
+      "base": "addrightHub",
+      "tool": "limitOpen"
+    },
+    {
+      "id": "addrib",
+      "op": "union",
+      "base": "addlimitOpen",
+      "tool": "rib"
+    },
+    {
+      "id": "addlimitClosed",
+      "op": "union",
+      "base": "addrib",
+      "tool": "limitClosed"
+    },
+    {
+      "id": "fixed",
+      "op": "cut",
+      "base": "addlimitClosed",
+      "tool": "bore"
+    },
+    {
+      "id": "barrel",
+      "op": "cylinder",
+      "size": [5, "20-2*gap"],
+      "xyz": ["gap-10", 0, 0],
+      "ypr": [0, 90, 0]
+    },
+    {
+      "id": "arm",
+      "op": "box",
+      "size": ["20-2*gap", "2*half", 40],
+      "xyz": ["gap-10", "-half", 0]
+    },
+    {
+      "id": "axle",
+      "op": "cylinder",
+      "size": ["pin", 38],
+      "xyz": [-19, 0, 0],
+      "ypr": [0, 90, 0]
+    },
+    {
+      "id": "crank",
+      "op": "union",
+      "base": "barrel",
+      "tool": "arm"
+    },
+    {
+      "id": "moving",
+      "op": "union",
+      "base": "crank",
+      "tool": "axle"
+    }
+  ],
+  "outputs": ["fixed", "moving"],
+  "motion": {
+    "fixed": "fixed",
+    "moving": "moving",
+    "range": [0, "angle", 0.5],
+    "axis": [1, 0, 0],
+    "probe": [-0.1, "angle+0.1"]
+  }
+}

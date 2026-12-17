@@ -1,0 +1,102 @@
+{
+  "parameters": {
+    "length": 80,
+    "width": 50,
+    "height": 20,
+    "wall": 2,
+    "radius": 4,
+    "gap": 0.25,
+    "inset": "wall+gap",
+    "rim": "height-wall"
+  },
+  "steps": [
+    {
+      "id": "exteriorBlank",
+      "op": "box",
+      "size": ["length", "width", "rim"],
+      "xyz": [0, 0, 0]
+    },
+    {
+      "id": "exterior",
+      "op": "fillet",
+      "base": "exteriorBlank",
+      "radius": "radius",
+      "edges": "z"
+    },
+    {
+      "id": "cavityBlank",
+      "op": "box",
+      "size": ["length-2*wall", "width-2*wall", "rim-wall+1"],
+      "xyz": ["wall", "wall", "wall"]
+    },
+    {
+      "id": "cavity",
+      "op": "fillet",
+      "base": "cavityBlank",
+      "radius": "radius-wall",
+      "edges": "z"
+    },
+    {
+      "id": "housing",
+      "op": "cut",
+      "base": "exterior",
+      "tool": "cavity"
+    },
+    {
+      "id": "capBlank",
+      "op": "box",
+      "size": ["length", "width", "wall"],
+      "xyz": [0, 0, "rim"]
+    },
+    {
+      "id": "cap",
+      "op": "fillet",
+      "base": "capBlank",
+      "radius": "radius",
+      "edges": "z"
+    },
+    {
+      "id": "locatingBlank",
+      "op": "box",
+      "size": ["length-2*inset", "width-2*inset", "wall"],
+      "xyz": ["inset", "inset", "rim-wall"]
+    },
+    {
+      "id": "locating",
+      "op": "fillet",
+      "base": "locatingBlank",
+      "radius": "radius-inset",
+      "edges": "z"
+    },
+    {
+      "id": "voidBlank",
+      "op": "box",
+      "size": ["length-2*inset-2*wall", "width-2*inset-2*wall", "wall+2"],
+      "xyz": ["inset+wall", "inset+wall", "rim-wall-1"]
+    },
+    {
+      "id": "void",
+      "op": "fillet",
+      "base": "voidBlank",
+      "radius": 0.5,
+      "edges": "z"
+    },
+    {
+      "id": "lip",
+      "op": "cut",
+      "base": "locating",
+      "tool": "void"
+    },
+    {
+      "id": "lid",
+      "op": "union",
+      "base": "cap",
+      "tool": "lip"
+    }
+  ],
+  "outputs": ["housing", "lid"],
+  "measure": [
+    ["housing", "lid"],
+    ["housing", "lip"]
+  ]
+}
